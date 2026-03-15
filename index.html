@@ -1,0 +1,265 @@
+ <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>450-PRODUCT & MARKET</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+margin:0;
+}
+
+header{
+background:#1f1f1f;
+padding:20px;
+text-align:center;
+}
+
+h1{
+color:#f2c94c;
+margin:0;
+}
+
+.search{
+margin-top:10px;
+}
+
+input,select{
+padding:8px;
+margin:5px;
+border-radius:6px;
+border:none;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+padding:20px;
+}
+
+.product{
+background:#1a1a1a;
+padding:10px;
+border-radius:10px;
+text-align:center;
+}
+
+.product img{
+width:100%;
+border-radius:8px;
+}
+
+.price{
+color:#00ff9d;
+}
+
+button{
+padding:8px 12px;
+border:none;
+border-radius:6px;
+background:#25D366;
+color:white;
+cursor:pointer;
+margin-top:5px;
+}
+
+.cart{
+background:#1a1a1a;
+padding:10px;
+text-align:center;
+}
+
+.admin{
+background:#111;
+padding:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>450-PRODUCT & MARKET</h1>
+
+<div class="search">
+
+<input type="text" id="search" placeholder="Cari produk..." onkeyup="searchProduct()">
+
+<select id="categoryFilter" onchange="filterCategory()">
+<option value="all">Semua Kategori</option>
+<option value="game">Game</option>
+<option value="design">Design</option>
+<option value="digital">Digital</option>
+</select>
+
+<button onclick="toggleAdmin()">Admin</button>
+
+</div>
+
+</header>
+
+<div class="cart">
+
+🛒 Keranjang: <span id="cart-count">0</span> |
+Total: Rp<span id="cart-total">0</span>
+
+<br><br>
+
+<button onclick="checkout()">Checkout</button>
+
+</div>
+
+<div class="container" id="product-list"></div>
+
+<div class="admin" id="adminPanel" style="display:none;">
+
+<h2>Admin Upload Produk</h2>
+
+<input id="pname" placeholder="Nama Produk">
+
+<input id="pprice" placeholder="Harga">
+
+<input id="pimage" placeholder="Link Gambar">
+
+<select id="pcategory">
+<option value="game">Game</option>
+<option value="design">Design</option>
+<option value="digital">Digital</option>
+</select>
+
+<br>
+
+<button onclick="addProduct()">Tambah Produk</button>
+
+</div>
+
+<script>
+
+let products=[
+{
+name:"Vector BUSSID",
+price:10000,
+category:"design",
+image:"https://via.placeholder.com/300"
+},
+{
+name:"Template Design",
+price:20000,
+category:"design",
+image:"https://via.placeholder.com/300"
+}
+]
+
+let cart=[]
+let total=0
+
+function showProducts(list){
+
+let html=""
+
+list.forEach((p,i)=>{
+
+html+=`
+<div class="product">
+<img src="${p.image}">
+<h3>${p.name}</h3>
+<p class="price">Rp${p.price}</p>
+<button onclick="addToCart(${i})">Tambah</button>
+</div>
+`
+
+})
+
+document.getElementById("product-list").innerHTML=html
+
+}
+
+function addToCart(i){
+
+cart.push(products[i])
+
+total+=products[i].price
+
+document.getElementById("cart-count").innerText=cart.length
+document.getElementById("cart-total").innerText=total
+
+alert(products[i].name+" ditambahkan ke keranjang")
+
+}
+
+function checkout(){
+
+let msg="Halo saya ingin membeli:%0A"
+
+cart.forEach(p=>{
+msg+=p.name+" - Rp"+p.price+"%0A"
+})
+
+msg+="Total: Rp"+total
+
+window.open("https://wa.me/62XXXXXXXXXX?text="+msg)
+
+}
+
+function searchProduct(){
+
+let key=document.getElementById("search").value.toLowerCase()
+
+let result=products.filter(p=>p.name.toLowerCase().includes(key))
+
+showProducts(result)
+
+}
+
+function filterCategory(){
+
+let cat=document.getElementById("categoryFilter").value
+
+if(cat=="all"){
+showProducts(products)
+return
+}
+
+let result=products.filter(p=>p.category==cat)
+
+showProducts(result)
+
+}
+
+function toggleAdmin(){
+
+let panel=document.getElementById("adminPanel")
+
+panel.style.display=panel.style.display=="none"?"block":"none"
+
+}
+
+function addProduct(){
+
+let name=document.getElementById("pname").value
+let price=parseInt(document.getElementById("pprice").value)
+let image=document.getElementById("pimage").value
+let category=document.getElementById("pcategory").value
+
+products.push({name,price,image,category})
+
+showProducts(products)
+
+alert("Produk berhasil ditambahkan")
+
+}
+
+showProducts(products)
+
+</script>
+
+</body>
+</html>
